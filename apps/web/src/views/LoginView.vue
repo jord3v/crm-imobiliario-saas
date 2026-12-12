@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconArrowRight, IconChevronRight, IconEye, IconEyeOff, IconLock, IconMail } from '@tabler/icons-vue'
+import { IconChevronRight, IconEye, IconEyeOff, IconLock, IconMail } from '@tabler/icons-vue'
 import { reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { loginInputSchema, type LoginTenant } from '@crm/shared'
@@ -129,7 +129,6 @@ async function submit(tenantSlug?: string) {
       <button type="submit" class="btn btn-primary auth-submit" :disabled="saving">
         <span v-if="saving" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
         {{ saving ? 'Entrando...' : 'Entrar' }}
-        <IconArrowRight v-if="!saving" />
       </button>
     </form>
 

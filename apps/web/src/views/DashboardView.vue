@@ -124,19 +124,18 @@ onMounted(async () => {
           funcionando. Os módulos do CRM entram nas próximas etapas, um de
           cada vez:
         </p>
-        <div class="row g-3">
-          <div v-for="module in upcoming" :key="module.title" class="col-sm-6 col-xl-3">
-            <div class="roadmap-tile h-100">
-              <span class="stat-icon" :class="module.color">
-                <component :is="module.icon" />
-              </span>
-              <span class="min-w-0">
-                <strong class="d-block">{{ module.title }}</strong>
-                <span class="text-secondary small">{{ module.text }}</span>
-              </span>
-            </div>
-          </div>
-        </div>
+        <ul class="roadmap-list">
+          <li v-for="module in upcoming" :key="module.title" class="roadmap-item">
+            <span class="stat-icon" :class="module.color">
+              <component :is="module.icon" />
+            </span>
+            <span class="min-w-0">
+              <strong class="d-block">{{ module.title }}</strong>
+              <span class="text-secondary small">{{ module.text }}</span>
+            </span>
+            <span class="badge bg-secondary-lt ms-auto">em breve</span>
+          </li>
+        </ul>
       </div>
     </div>
   </template>

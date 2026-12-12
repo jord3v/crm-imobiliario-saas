@@ -1,4 +1,4 @@
-// Marca do produto: ícone de prédio em bloco azul em degradê + nome.
+// Marca do produto: ícone de prédio em bloco azul sólido + nome.
 // Usada no login, no primeiro acesso e no topo da sidebar.
 <script setup lang="ts">
 import { IconBuildingSkyscraper } from '@tabler/icons-vue'

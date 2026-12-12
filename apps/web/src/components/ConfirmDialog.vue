@@ -32,7 +32,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div v-if="open" class="modal modal-blur fade show" tabindex="-1" role="dialog" aria-modal="true" style="display: block">
+  <div v-if="open" class="modal fade show" tabindex="-1" role="dialog" aria-modal="true" style="display: block">
     <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header">
