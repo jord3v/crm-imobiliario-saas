@@ -14,7 +14,7 @@ const emit = defineEmits<{ (e: 'action'): void }>()
 <template>
   <div class="empty">
     <div class="empty-img">
-      <IconInbox style="width: 3rem; height: 3rem" class="text-muted" />
+      <span class="empty-icon-tile"><IconInbox /></span>
     </div>
     <p class="empty-title">{{ title }}</p>
     <p v-if="description" class="empty-subtitle text-secondary">{{ description }}</p>

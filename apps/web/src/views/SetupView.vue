@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { IconArrowRight, IconBuilding, IconEye, IconEyeOff, IconLock, IconMail, IconUser } from '@tabler/icons-vue'
 import { computed, reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { setupInputSchema } from '@crm/shared'
 import FormStepper from '@/components/forms/FormStepper.vue'
+import AuthShell from '@/components/layout/AuthShell.vue'
 import {
   applyIssues,
   clearFieldErrors,
@@ -30,6 +32,8 @@ const formError = ref<string | null>(null)
 const current = ref(0)
 const maxReached = ref(0)
 const saving = ref(false)
+const showPassword = ref(false)
+const showPasswordConfirm = ref(false)
 const steps = [
   { id: 'tenant', title: 'A imobiliária' },
   { id: 'admin', title: 'Administrador' },
@@ -96,115 +100,150 @@ async function save() {
 </script>
 
 <template>
-  <div class="container container-tight py-5">
-    <div class="text-center mb-4">
-      <h1 class="h2">Primeiro acesso</h1>
-      <p class="text-secondary">Crie a primeira imobiliária e o administrador</p>
+  <AuthShell
+    title="Primeiro acesso"
+    subtitle="Crie a primeira imobiliária e o administrador em dois passos."
+  >
+    <FormStepper
+      :steps="steps"
+      :current="current"
+      :max-reached="maxReached"
+      @go="current = $event"
+    />
+    <div v-if="formError" class="alert alert-danger mt-3" role="alert">
+      {{ formError }}
     </div>
-    <div class="card">
-      <div class="card-body">
-        <FormStepper
-          :steps="steps"
-          :current="current"
-          :max-reached="maxReached"
-          @go="current = $event"
-        />
-        <div v-if="formError" class="alert alert-danger mt-3" role="alert">
-          {{ formError }}
+
+    <form class="mt-3" @submit.prevent="isLast ? save() : next()">
+      <div v-show="current === 0" class="mb-3">
+        <label class="form-label" for="tenantName">Nome da imobiliária</label>
+        <div class="input-icon">
+          <span class="input-icon-addon"><IconBuilding /></span>
+          <input
+            id="tenantName"
+            v-model="form.tenantName"
+            class="form-control"
+            :class="{ 'is-invalid': errors.tenantName }"
+            placeholder="Ex.: Imobiliária Central"
+          />
         </div>
-
-        <form class="mt-3" @submit.prevent="isLast ? save() : next()">
-          <div v-show="current === 0" class="mb-3">
-            <label class="form-label" for="tenantName">Nome da imobiliária</label>
-            <input
-              id="tenantName"
-              v-model="form.tenantName"
-              class="form-control"
-              :class="{ 'is-invalid': errors.tenantName }"
-              placeholder="Ex.: Imobiliária Central"
-            />
-            <div v-if="errors.tenantName" class="invalid-feedback d-block">
-              {{ errors.tenantName }}
-            </div>
-          </div>
-
-          <div v-show="current === 1">
-            <div class="mb-3">
-              <label class="form-label" for="adminName">Seu nome</label>
-              <input
-                id="adminName"
-                v-model="form.adminName"
-                class="form-control"
-                :class="{ 'is-invalid': errors.adminName }"
-                autocomplete="name"
-              />
-              <div v-if="errors.adminName" class="invalid-feedback d-block">
-                {{ errors.adminName }}
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label" for="adminEmail">E-mail</label>
-              <input
-                id="adminEmail"
-                v-model="form.adminEmail"
-                type="email"
-                class="form-control"
-                :class="{ 'is-invalid': errors.adminEmail }"
-                autocomplete="username"
-              />
-              <div v-if="errors.adminEmail" class="invalid-feedback d-block">
-                {{ errors.adminEmail }}
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label" for="password">Senha</label>
-              <input
-                id="password"
-                v-model="form.password"
-                type="password"
-                class="form-control"
-                :class="{ 'is-invalid': errors.password }"
-                autocomplete="new-password"
-              />
-              <div v-if="errors.password" class="invalid-feedback d-block">
-                {{ errors.password }}
-              </div>
-              <div v-else class="form-hint">Mínimo 8 caracteres.</div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label" for="passwordConfirm">Confirmar senha</label>
-              <input
-                id="passwordConfirm"
-                v-model="form.passwordConfirm"
-                type="password"
-                class="form-control"
-                :class="{ 'is-invalid': errors.passwordConfirm }"
-                autocomplete="new-password"
-              />
-              <div v-if="errors.passwordConfirm" class="invalid-feedback d-block">
-                {{ errors.passwordConfirm }}
-              </div>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button
-              v-if="current > 0"
-              type="button"
-              class="btn btn-outline"
-              @click="current--"
-            >
-              Voltar
-            </button>
-            <button type="submit" class="btn btn-primary ms-auto" :disabled="saving">
-              {{ isLast ? (saving ? 'Criando...' : 'Criar imobiliária') : 'Avançar' }}
-            </button>
-          </div>
-        </form>
+        <div v-if="errors.tenantName" class="invalid-feedback d-block">
+          {{ errors.tenantName }}
+        </div>
       </div>
-    </div>
-    <p class="text-center text-secondary mt-3">
+
+      <div v-show="current === 1">
+        <div class="mb-3">
+          <label class="form-label" for="adminName">Seu nome</label>
+          <div class="input-icon">
+            <span class="input-icon-addon"><IconUser /></span>
+            <input
+              id="adminName"
+              v-model="form.adminName"
+              class="form-control"
+              :class="{ 'is-invalid': errors.adminName }"
+              autocomplete="name"
+              placeholder="Ex.: Jorge Miguel"
+            />
+          </div>
+          <div v-if="errors.adminName" class="invalid-feedback d-block">
+            {{ errors.adminName }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="adminEmail">E-mail</label>
+          <div class="input-icon">
+            <span class="input-icon-addon"><IconMail /></span>
+            <input
+              id="adminEmail"
+              v-model="form.adminEmail"
+              type="email"
+              class="form-control"
+              :class="{ 'is-invalid': errors.adminEmail }"
+              autocomplete="username"
+              placeholder="voce@imobiliaria.com.br"
+            />
+          </div>
+          <div v-if="errors.adminEmail" class="invalid-feedback d-block">
+            {{ errors.adminEmail }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Senha</label>
+          <div class="input-icon position-relative">
+            <span class="input-icon-addon"><IconLock /></span>
+            <input
+              id="password"
+              v-model="form.password"
+              :type="showPassword ? 'text' : 'password'"
+              class="form-control pe-5"
+              :class="{ 'is-invalid': errors.password }"
+              autocomplete="new-password"
+              placeholder="Crie uma senha"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              :aria-label="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+              @click="showPassword = !showPassword"
+            >
+              <IconEyeOff v-if="showPassword" />
+              <IconEye v-else />
+            </button>
+          </div>
+          <div v-if="errors.password" class="invalid-feedback d-block">
+            {{ errors.password }}
+          </div>
+          <div v-else class="form-hint">Mínimo 8 caracteres.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="passwordConfirm">Confirmar senha</label>
+          <div class="input-icon position-relative">
+            <span class="input-icon-addon"><IconLock /></span>
+            <input
+              id="passwordConfirm"
+              v-model="form.passwordConfirm"
+              :type="showPasswordConfirm ? 'text' : 'password'"
+              class="form-control pe-5"
+              :class="{ 'is-invalid': errors.passwordConfirm }"
+              autocomplete="new-password"
+              placeholder="Repita a senha"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              :aria-label="showPasswordConfirm ? 'Ocultar senha' : 'Mostrar senha'"
+              @click="showPasswordConfirm = !showPasswordConfirm"
+            >
+              <IconEyeOff v-if="showPasswordConfirm" />
+              <IconEye v-else />
+            </button>
+          </div>
+          <div v-if="errors.passwordConfirm" class="invalid-feedback d-block">
+            {{ errors.passwordConfirm }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          v-if="current > 0"
+          type="button"
+          class="btn btn-outline"
+          @click="current--"
+        >
+          Voltar
+        </button>
+        <button type="submit" class="btn btn-primary ms-auto" :disabled="saving">
+          <span v-if="saving" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true" />
+          {{ isLast ? (saving ? 'Criando...' : 'Criar imobiliária') : 'Avançar' }}
+          <IconArrowRight v-if="!saving" class="ms-1" />
+        </button>
+      </div>
+    </form>
+
+    <p class="text-center text-secondary mt-4 mb-0">
       Já tem conta? <RouterLink to="/login">Entrar</RouterLink>
     </p>
-  </div>
+  </AuthShell>
 </template>

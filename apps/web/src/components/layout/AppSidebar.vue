@@ -6,7 +6,10 @@
 // /members/new ou /finance/transactions/new são rotas próprias, então o
 // link do menu ficaria sem destaque.
 <script setup lang="ts">
-import { IconChevronDown, IconBuilding } from '@tabler/icons-vue'
+import { IconChevronDown } from '@tabler/icons-vue'
+import { USER_ROLE_LABEL } from '@crm/shared'
+import BrandMark from '@/components/BrandMark.vue'
+import { initials } from '@/lib/format'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { NAV_SECTIONS, type NavItem } from '@/lib/nav'
@@ -96,10 +99,9 @@ function toggleSection(title: string): void {
   <div v-if="open" class="app-sidebar-backdrop" @click="emit('close')" />
   <aside class="app-sidebar" :class="{ open }">
     <RouterLink class="brand" to="/" @click="emit('close')">
-      <span class="brand-mark"><IconBuilding /></span>
-      CRM Imobiliário
+      <BrandMark tagline="Gestão imobiliária" />
     </RouterLink>
-    <nav>
+    <nav aria-label="Navegação principal">
       <template v-for="section in sections" :key="section.title">
         <button
           type="button"
@@ -107,13 +109,14 @@ function toggleSection(title: string): void {
           :aria-expanded="expanded.has(section.title)"
           @click="toggleSection(section.title)"
         >
-          <span>{{ section.title }}</span>
+          <component :is="section.icon" class="nav-section-icon" />
+          <span class="nav-section-title">{{ section.title }}</span>
           <IconChevronDown
             class="nav-section-chevron"
             :class="{ open: expanded.has(section.title) }"
           />
         </button>
-        <div v-show="expanded.has(section.title)">
+        <div v-show="expanded.has(section.title)" class="nav-items">
           <RouterLink
             v-for="item in section.items"
             :key="item.route"
@@ -128,5 +131,21 @@ function toggleSection(title: string): void {
         </div>
       </template>
     </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-tenant">
+        <span class="avatar-initials" aria-hidden="true">
+          {{ initials(auth.tenant?.name ?? auth.user?.name) }}
+        </span>
+        <span class="min-w-0">
+          <span class="sidebar-tenant-name d-block text-truncate">
+            {{ auth.tenant?.name ?? 'Plataforma' }}
+          </span>
+          <span class="sidebar-tenant-role d-block text-truncate">
+            {{ auth.user?.name }}
+            <template v-if="auth.role"> · {{ USER_ROLE_LABEL[auth.role] }}</template>
+          </span>
+        </span>
+      </div>
+    </div>
   </aside>
 </template>

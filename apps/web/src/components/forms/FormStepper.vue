@@ -41,7 +41,7 @@ function go(index: number): void {
 
     <!-- Desktop: abas de texto -->
     <ol class="step-tabs d-none d-sm-flex">
-      <li v-for="(step, i) in steps" :key="step.id">
+      <li v-for="(step, i) in steps" :key="step.id" :class="{ 'done-line': i < current }">
         <button
           type="button"
           class="step-tab"

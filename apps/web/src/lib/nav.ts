@@ -2,8 +2,10 @@ import {
   IconBuilding,
   IconCreditCard,
   IconDashboard,
+  IconLayoutGrid,
   IconListDetails,
   IconSettings,
+  IconShieldCheck,
   IconUsers,
 } from '@tabler/icons-vue'
 import type { Component } from 'vue'
@@ -17,6 +19,7 @@ export interface NavItem {
 }
 export interface NavSection {
   title: string
+  icon: Component
   items: NavItem[]
 }
 
@@ -29,6 +32,7 @@ const PLATFORM: UserRole[] = ['platform_admin']
 export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Principal',
+    icon: IconLayoutGrid,
     items: [
       { route: 'dashboard', label: 'Painel', icon: IconDashboard, roles: ALL },
       { route: 'users', label: 'Usuários', icon: IconUsers, roles: ADMINS },
@@ -36,6 +40,7 @@ export const NAV_SECTIONS: NavSection[] = [
   },
   {
     title: 'Administração',
+    icon: IconShieldCheck,
     items: [
       { route: 'tenants', label: 'Imobiliárias', icon: IconBuilding, roles: PLATFORM },
       { route: 'plans', label: 'Planos', icon: IconCreditCard, roles: PLATFORM },
@@ -44,6 +49,7 @@ export const NAV_SECTIONS: NavSection[] = [
   },
   {
     title: 'Sistema',
+    icon: IconSettings,
     items: [
       { route: 'settings', label: 'Configurações', icon: IconSettings, roles: ALL },
     ],
