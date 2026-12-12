@@ -1,0 +1,365 @@
+/* CRM Imobiliário — ajustes sobre o Tabler: branco com azul (#206bc4), fonte Inter,
+ * sem tema escuro por padrão. O grosso do visual vem de
+ * @tabler/core/dist/css/tabler.min.css (importado em main.ts). */
+
+:root {
+  --tblr-primary: #206bc4;
+  --tblr-primary-rgb: 32, 107, 196;
+  --tblr-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+html,
+body {
+  background: #fff;
+}
+
+body {
+  font-family: var(--tblr-font-sans-serif);
+}
+
+/* A página nunca rola na horizontal; tabelas rolam dentro do próprio card. */
+.page {
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar (navegação lateral)                                         */
+/* ------------------------------------------------------------------ */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1030;
+  display: flex;
+  width: 15.5rem;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--tblr-border-color);
+  transform: translateX(-100%);
+  transition: transform 0.2s ease;
+}
+
+.app-sidebar.open {
+  transform: translateX(0);
+}
+
+.app-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1029;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.app-sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tblr-body-color);
+  text-decoration: none;
+}
+
+.app-sidebar .brand .brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: #fff;
+  background: var(--tblr-primary);
+  border-radius: 0.5rem;
+}
+
+.app-sidebar .brand .brand-mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.app-sidebar nav {
+  flex: 1;
+  padding: 0.5rem 0.75rem 1rem;
+  overflow-y: auto;
+}
+
+/* Título da seção = botão do dropdown: abre/fecha os itens da seção. */
+.app-sidebar .nav-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 1rem);
+  margin: 1rem 0.5rem 0.375rem;
+  padding: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tblr-muted);
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.app-sidebar .nav-section-toggle:hover {
+  color: var(--tblr-body-color);
+}
+
+.app-sidebar .nav-section-toggle:first-child {
+  margin-top: 0.25rem;
+}
+
+.app-sidebar .nav-section-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.app-sidebar .nav-section-chevron.open {
+  transform: rotate(180deg);
+}
+
+.app-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--tblr-body-color);
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.app-sidebar .nav-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--tblr-muted);
+}
+
+.app-sidebar .nav-link:hover {
+  background: var(--tblr-bg-surface-tertiary);
+}
+
+.app-sidebar .nav-link.active {
+  font-weight: 600;
+  color: var(--tblr-primary);
+  background: rgb(32 107 196 / 0.1);
+}
+
+.app-sidebar .nav-link.active svg {
+  color: var(--tblr-primary);
+}
+
+/* Nome do usuário no topo: truncado para nunca empurrar o botão Sair. */
+.app-header-user-name {
+  max-width: 10rem;
+}
+
+@media (min-width: 576px) {
+  .app-header-user-name {
+    max-width: 16rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Espaçamento padrão dos formulários                                  */
+/* ------------------------------------------------------------------ */
+
+/* Título/subtítulo da página: o Tabler zera o margin-bottom com a regra
+ * `.page-wrapper .page-header { margin: ... 0 0 }`, que tem especificidade
+ * maior que um `.page-header` simples — por isso o `margin-bottom: 1.5rem`
+ * antigo nunca valia e o subtítulo (ex.: "N registros") ficava colado no
+ * card/tabela abaixo. O seletor abaixo iguala a especificidade do Tabler
+ * e, como vem depois dele, vence. Um só padrão para todas as páginas. */
+.page-wrapper .page-header {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .app-sidebar {
+    transform: none;
+  }
+
+  .app-sidebar-backdrop {
+    display: none;
+  }
+
+  .page-wrapper {
+    margin-left: 15.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Formulários em etapas (abas de texto simples)                       */
+/* ------------------------------------------------------------------ */
+.step-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  overflow-x: auto;
+  list-style: none;
+  border-bottom: 1px solid var(--tblr-border-color);
+}
+
+.step-tabs li {
+  flex-shrink: 0;
+}
+
+.step-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--tblr-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.step-tab .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 999px;
+}
+
+.step-tab.done {
+  color: var(--tblr-body-color);
+  cursor: pointer;
+}
+
+.step-tab.done .step-num {
+  color: #fff;
+  background: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+}
+
+.step-tab.current {
+  font-weight: 600;
+  color: var(--tblr-primary);
+  border-bottom-color: var(--tblr-primary);
+}
+
+.step-tab.current .step-num {
+  color: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+}
+
+.step-tab:disabled {
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cartões de opção (em vez de radios/pílulas)                         */
+/* ------------------------------------------------------------------ */
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.option-card:hover {
+  border-color: var(--tblr-primary);
+}
+
+.option-card.selected {
+  border-color: var(--tblr-primary);
+  box-shadow: 0 0 0 1px var(--tblr-primary);
+}
+
+.option-card .option-check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.125rem;
+  color: transparent;
+  border: 1.5px solid var(--tblr-border-color);
+  border-radius: 999px;
+}
+
+.option-card.selected .option-check {
+  color: #fff;
+  background: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+}
+
+.option-card .option-check svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.option-card .option-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tblr-body-color);
+}
+
+/* Grupo de cartões de opção com erro de validação: borda vermelha nos cartões. */
+.is-invalid-group .option-card {
+  border-color: var(--tblr-danger);
+}
+
+.option-card .option-desc {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--tblr-muted);
+}
+
+/* Barra de avançar/voltar/salvar: no fluxo normal da página, nunca flutuante. */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--tblr-border-color);
+}
+
+/* Toasts no rodapé da tela. */
+.toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast-stack .alert {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0;
+  pointer-events: auto;
+  box-shadow: var(--tblr-shadow);
+}
+
+@media (min-width: 576px) {
+  .toast-stack {
+    left: auto;
+    align-items: flex-end;
+  }
+}

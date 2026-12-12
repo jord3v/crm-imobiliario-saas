@@ -1,0 +1,20 @@
+# Cloudflare Workers + D1 — API do CRM Imobiliário SaaS (esqueleto)
+name = "crm-imobiliario-saas-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-09"
+
+# URL do front. Em desenvolvimento local o Vite roda em localhost:5173
+# e faz proxy de /api para localhost:3001 (ver apps/web/vite.config.ts).
+[vars]
+FRONT_URL = "http://localhost:5173"
+
+# Banco D1 (SQLite gerenciado), multi-tenant: toda tabela de tenant tem
+# tenant_id. Para publicar depois: `wrangler d1 create crm-imobiliario-saas`
+# e colar o database_id devolvido no lugar do placeholder abaixo.
+# Localmente (wrangler dev --local) o placeholder funciona: o banco é um
+# arquivo SQLite em .wrangler/state.
+[[d1_databases]]
+binding = "DB"
+database_name = "crm-imobiliario-saas"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle/migrations"
